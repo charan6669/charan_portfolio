@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Charan | Portfolio</title>
+<meta name="description" content="Portfolio of Sai Charan - CSE student at Lovely Professional University.">
+
+<style>
+:root{
+  --paper:#f5f4f0;
+  --white:#ffffff;
+  --ink:#111111;
+  --muted:#6f6f72;
+  --line:#deded8;
+  --lime:#c8ff3d;
+  --blue:#8da8ff;
+  --pink:#ffb5d6;
+  --purple:#8b5cf6;
+  --dark:#10132b;
+  --dark2:#17183b;
+  --radius:28px;
+  --shadow:0 20px 60px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1280px,92%);margin:auto}
+::selection{background:var(--lime);color:#111}
+
+/* NAVBAR */
+.nav{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  width:min(1180px,90%);height:62px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(0,0,0,.08);
+  backdrop-filter:blur(18px);
+  box-shadow:0 10px 35px rgba(0,0,0,.05);
+}
+.brand{font-size:1.08rem;font-weight:900;letter-spacing:-.7px}
+.brand-dot{
+  display:inline-block;width:8px;height:8px;
+  background:var(--lime);border-radius:50%;margin-left:4px;
+}
+.navlinks{display:flex;gap:25px;font-size:.88rem;font-weight:700;color:#666}
+.navlinks a:hover{color:#111}
+.nav-btn{
+  background:#111;color:#fff;padding:10px 16px;
+  border-radius:12px;font-size:.82rem;font-weight:800;
+}
+
+/* HERO */
+.hero{padding:145px 0 45px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;
+  min-height:620px;
+}
+.hero-main{
+  position:relative;overflow:hidden;
+  border-radius:var(--radius);
+  padding:clamp(30px,5vw,70px);
+  background:#111;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-main:before{
+  content:"";position:absolute;inset:0;opacity:.09;
+  background-image:radial-gradient(#fff .7px,transparent .7px);
+  background-size:8px 8px;
+}
+.status{
+  position:relative;display:inline-flex;align-items:center;gap:9px;
+  width:max-content;padding:9px 13px;border-radius:999px;
+  background:rgba(255,255,255,.1);font-size:.78rem;
+}
+.pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 0 5px rgba(200,255,61,.12);
+}
+.hero h1{
+  position:relative;
+  font-size:clamp(3.8rem,8vw,8.5rem);
+  line-height:.87;letter-spacing:-.075em;
+}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-bottom{
+  position:relative;display:flex;justify-content:space-between;
+  align-items:end;gap:20px;
+}
+.hero-bottom p{color:#aaa;max-width:390px;font-size:1rem;line-height:1.65}
+.round-arrow{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--lime);color:#111;
+  display:grid;place-items:center;font-size:1.6rem;
+  transition:.3s;
+}
+.round-arrow:hover{transform:rotate(45deg) scale(1.08)}
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.intro-card,.quick-card{
+  border-radius:var(--radius);padding:30px;overflow:hidden;
+}
+.intro-card{
+  background:var(--lime);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.intro-card .big{
+  font-size:5rem;font-weight:950;letter-spacing:-.09em;line-height:.85;
+}
+.intro-card p{font-size:.98rem;font-weight:700;max-width:270px}
+.quick-card{
+  background:#fff;border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.numbers{display:flex;gap:10px}
+.number{
+  flex:1;background:#f0efeb;padding:13px;border-radius:14px;
+}
+.number b{font-size:1.35rem;display:block}
+.number span{font-size:.72rem;color:var(--muted)}
+
+/* TICKER */
+.ticker{
+  overflow:hidden;white-space:nowrap;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;background:#ecebe6;
+}
+.ticker-track{
+  display:inline-block;
+  animation:move 22s linear infinite;
+  font-weight:900;font-size:.84rem;letter-spacing:.1em;
+}
+.ticker span{margin:0 22px}.ticker b{color:#888}
+@keyframes move{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:100px 0}
+.eyebrow{
+  font-size:.75rem;letter-spacing:.15em;
+  font-weight:900;text-transform:uppercase;color:#777;margin-bottom:15px;
+}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:30px;margin-bottom:30px;
+}
+.section-head h2{
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:.9;letter-spacing:-.07em;
+}
+.section-head p{max-width:390px;color:var(--muted);line-height:1.65}
+
+/* ABOUT */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{
+  background:#fff;border:1px solid var(--line);border-radius:24px;
+  padding:26px;box-shadow:0 6px 25px rgba(0,0,0,.025);
+}
+.about-tile{
+  grid-column:span 7;min-height:310px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.about-tile h3{
+  font-size:2rem;letter-spacing:-.05em;line-height:1.05;max-width:690px;
+}
+.about-tile p{color:var(--muted);line-height:1.65}
+.edu{grid-column:span 5;background:#e5ddff}
+.degree{font-size:2.35rem;font-weight:950;letter-spacing:-.06em;line-height:1}
+.edu p{color:#554e68;margin-top:15px;line-height:1.6}
+.cgpa{
+  display:inline-block;margin-top:30px;
+  padding:12px 16px;border-radius:12px;background:#111;color:#fff;font-weight:900;
+}
+.skill-tile{grid-column:span 4}
+.skill-tile h4{font-size:1.2rem;margin-bottom:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  padding:8px 11px;border:1px solid var(--line);
+  border-radius:999px;font-size:.8rem;font-weight:750;background:#fafafa;
+}
+.focus{grid-column:span 4;background:#111;color:#fff}
+.focus strong{font-size:2.5rem;line-height:1;letter-spacing:-.05em}
+.focus p{color:#aaa;margin-top:20px;line-height:1.6}
+.links{grid-column:span 4;background:var(--pink)}
+.links h4{margin-bottom:15px}
+.links a{
+  display:flex;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid rgba(0,0,0,.15);font-weight:900;
+}
+.links a:last-child{border:0}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.project{
+  border-radius:26px;overflow:hidden;padding:28px;min-height:500px;
+  display:flex;flex-direction:column;transition:.35s;
+}
+.project:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.p1{grid-column:span 7;background:#111;color:#fff}
+.p2{grid-column:span 5;background:var(--blue)}
+.p3{
+  grid-column:span 12;background:#fff;border:1px solid var(--line);
+  min-height:260px;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+}
+.project-top{display:flex;justify-content:space-between;align-items:start}
+.project-num{font-size:.72rem;font-weight:900;letter-spacing:.1em}
+.project-live{
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.2rem;background:rgba(255,255,255,.15);
+}
+.p2 .project-live,.p3 .project-live{background:#fff}
+.project h3{
+  font-size:clamp(2.2rem,4vw,4.3rem);
+  letter-spacing:-.065em;line-height:.9;margin:30px 0 12px;
+}
+.project p{max-width:520px;color:#aaa;line-height:1.6;font-size:.94rem}
+.p2 p,.p3 p{color:#383747}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.project-tags span{
+  padding:7px 9px;border-radius:999px;
+  background:rgba(255,255,255,.12);font-size:.7rem;font-weight:900;
+}
+.p2 .project-tags span,.p3 .project-tags span{background:rgba(255,255,255,.7)}
+.mock{
+  margin-top:auto;border-radius:18px;padding:18px;min-height:180px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+}
+.p2 .mock{background:rgba(255,255,255,.42)}
+.browser{
+  height:30px;border-bottom:1px solid rgba(255,255,255,.15);
+  display:flex;gap:6px;align-items:center;padding-bottom:10px;
+}
+.browser i{width:8px;height:8px;border-radius:50%;background:#888}
+.bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding-top:18px}
+.bar{height:95px;border-radius:10px;background:rgba(255,255,255,.12)}
+.p2 .bar{background:rgba(0,0,0,.08)}
+.coming-label{
+  display:inline-block;padding:8px 12px;border-radius:10px;
+  background:var(--lime);font-size:.74rem;font-weight:900;margin-bottom:16px;
+}
+.soon{
+  font-size:clamp(3rem,7vw,6.5rem);font-weight:950;letter-spacing:-.08em;
+  color:#ecebe7;line-height:.82;text-align:right;
+}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cert{
+  min-height:365px;border-radius:26px;padding:24px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:.35s;position:relative;overflow:hidden;
+}
+.cert:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.cert-top{
+  display:flex;justify-content:space-between;
+  font-size:.68rem;font-weight:900;letter-spacing:.08em;
+}
+.cert-mark{
+  width:58px;height:58px;border-radius:18px;
+  display:grid;place-items:center;font-size:1.2rem;font-weight:950;margin-top:25px;
+}
+.cert h3{
+  font-size:1.65rem;letter-spacing:-.05em;line-height:1;margin:20px 0 10px;
+}
+.cert p{font-size:.88rem;line-height:1.55}
+.cert-meta{
+  margin-top:25px;padding-top:14px;border-top:1px solid rgba(0,0,0,.12);
+  display:flex;flex-direction:column;gap:5px;font-size:.72rem;font-weight:800;
+}
+.cert-cyber{background:#16232d;color:#fff}
+.cert-cyber .cert-mark{background:#2f91b7}.cert-cyber p{color:#b8c6cc}
+.cert-cyber .cert-meta{border-color:rgba(255,255,255,.15);color:#b8c6cc}
+.cert-infosys{background:#e9f2f5;color:#17475f}
+.cert-infosys .cert-mark{background:#17658b;color:#fff}.cert-infosys p{color:#547080}
+.cert-ai{background:#111;color:#fff}
+.cert-ai .cert-mark{background:var(--lime);color:#111}.cert-ai p{color:#aaa}
+.cert-ai .cert-meta{border-color:rgba(255,255,255,.15);color:#aaa}
+.cert-tenzor{background:#1a2a78;color:#fff}
+.cert-tenzor .cert-mark{background:#ff9b2f;color:#fff}.cert-tenzor p{color:#cfd7ff}
+.cert-tenzor .cert-meta{border-color:rgba(255,255,255,.15);color:#cfd7ff}
+
+/* CONTACT */
+.contact-box{
+  background:linear-gradient(135deg,#10132b,#19143d);
+  border-radius:32px;padding:clamp(30px,5vw,65px);color:#fff;
+}
+.contact-grid{
+  display:grid;grid-template-columns:.9fr 1.2fr 1fr;gap:32px;
+}
+.contact-title h2{
+  font-size:clamp(3rem,5vw,5.5rem);
+  line-height:.88;letter-spacing:-.07em;
+}
+.contact-title h2 span{color:#b78aff}
+.contact-title p{color:#b7b7c8;margin:22px 0;line-height:1.65}
+.contact-info{display:flex;flex-direction:column;gap:14px}
+.contact-info a{color:#ddd;display:flex;gap:12px;align-items:center;font-size:.92rem}
+.contact-form{
+  padding:0 32px;border-left:1px solid rgba(255,255,255,.16);
+  border-right:1px solid rgba(255,255,255,.16);
+}
+.form-title{color:#bd96ff;font-size:.88rem;font-weight:900;margin-bottom:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{
+  width:100%;background:rgba(255,255,255,.06);color:#fff;
+  border:1px solid rgba(255,255,255,.15);border-radius:10px;
+  padding:13px;margin-bottom:10px;outline:none;font:inherit;
+}
+textarea{height:105px;resize:vertical}
+input:focus,textarea:focus{border-color:#9e78ff}
+.send-btn{
+  width:100%;padding:14px;border:0;border-radius:11px;
+  background:linear-gradient(90deg,#7b42d8,#a667f4);
+  color:#fff;font-weight:900;cursor:pointer;
+}
+.direct-title{color:#bd96ff;font-size:.88rem;font-weight:900;margin-bottom:14px}
+.direct-card{
+  border:1px solid rgba(167,103,244,.3);
+  background:rgba(118,80,220,.13);
+  border-radius:16px;padding:16px;margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.direct-card small{display:block;color:#b8b5ce;margin-bottom:4px}
+.direct-card strong{font-size:.95rem}
+.direct-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  padding:10px 13px;border-radius:10px;font-size:.8rem;font-weight:900;
+}
+.direct-btn:hover{background:#fff;color:#111}
+.reply-note{color:#aaa;font-size:.74rem;margin-top:10px}
+
+/* FOOTER */
+footer{
+  padding:30px 0 45px;display:flex;justify-content:space-between;
+  color:#777;font-size:.8rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .contact-form{border-right:0}
+  .direct-contact{grid-column:span 2}
+}
+@media(max-width:850px){
+  .navlinks{display:none}
+  .hero{padding-top:105px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .hero-main{min-height:560px}
+  .bento,.projects{display:block}
+  .tile,.project{margin-bottom:14px}
+  .p3{display:block}.soon{text-align:left;margin-top:30px}
+  .section-head{display:block}.section-head p{margin-top:18px}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-form{padding:25px 0;border:0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+  .direct-contact{grid-column:auto}
+}
+@media(max-width:560px){
+  .full-name{font-size:3.6rem!important;}
+  .hero-side,.cert-grid{grid-template-columns:1fr}
+  .hero h1{font-size:4rem}
+  .hero-main{padding:28px}
+  .form-row{grid-template-columns:1fr}
+  footer{display:block;line-height:2}
+}
+
+/* ===== ADVANCED GLASS + SCROLL EXPERIENCE ===== */
+html{scroll-snap-type:y proximity}
+section,.hero{scroll-margin-top:100px}
+body{background:
+radial-gradient(circle at 15% 10%,rgba(141,168,255,.13),transparent 28%),
+radial-gradient(circle at 85% 55%,rgba(200,255,61,.11),transparent 24%),
+var(--paper)}
+.nav{background:rgba(255,255,255,.55);box-shadow:0 18px 55px rgba(18,18,40,.12)}
+.glass{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 20px 55px rgba(31,31,55,.12)!important}
+.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+#scrollProgress{position:fixed;inset:0 auto auto 0;width:0;height:4px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--lime));z-index:1000;border-radius:0 99px 99px 0}
+.cursor-glow{position:fixed;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:-1;filter:blur(18px);background:radial-gradient(circle,rgba(141,168,255,.18),transparent 68%);transform:translate(-50%,-50%)}
+.section-orb{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(35px);opacity:.22;pointer-events:none}
+.section-wrap{position:relative}
+.section-wrap .section-orb.one{background:var(--purple);right:-60px;top:80px}
+.section-wrap .section-orb.two{background:var(--lime);left:-80px;bottom:30px}
+.timeline{display:grid;grid-template-columns:180px 1fr;gap:28px;margin-top:20px}
+.timeline-label{font-size:.78rem;font-weight:900;letter-spacing:.12em;color:#777;text-transform:uppercase;padding-top:8px}
+.timeline-content{border-left:1px solid var(--line);padding-left:28px}
+.timeline-item{position:relative;padding:0 0 32px}
+.timeline-item:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;left:-35px;top:7px;background:var(--lime);box-shadow:0 0 0 6px rgba(200,255,61,.18)}
+.timeline-item h3{font-size:1.5rem;letter-spacing:-.04em;margin-bottom:8px}
+.timeline-item p{color:var(--muted);line-height:1.65;max-width:680px}
+.lab-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.quiz-card{padding:28px;border-radius:28px;min-height:350px}
+.quiz-card h3{font-size:2rem;letter-spacing:-.05em}
+.quiz-q{margin-top:24px;padding:18px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
+.quiz-options{display:grid;gap:10px;margin-top:16px}
+.quiz-options button{padding:13px 15px;text-align:left;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.72);font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.quiz-options button:hover{transform:translateX(6px);background:var(--lime)}
+.quiz-result{min-height:24px;margin-top:14px;font-weight:800}
+.info-card{padding:30px;border-radius:28px;background:linear-gradient(145deg,#17183b,#25295e);color:#fff;position:relative;overflow:hidden}
+.info-card:after{content:"✦";position:absolute;font-size:10rem;right:-10px;bottom:-50px;color:rgba(255,255,255,.06)}
+.info-card p{color:#bfc3e8;line-height:1.7;margin:18px 0}
+.fact-list{display:grid;gap:10px;margin-top:22px}
+.fact{padding:14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.command-center{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.stat-glass{padding:24px;border-radius:24px;text-align:center}
+.stat-glass b{display:block;font-size:2.2rem;letter-spacing:-.06em}
+.stat-glass span{font-size:.78rem;color:var(--muted);font-weight:800}
+.backtop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;cursor:pointer;opacity:0;transform:translateY(20px);transition:.3s;z-index:90}
+.backtop.show{opacity:1;transform:none}
+@media(max-width:850px){.timeline,.lab-grid,.command-center{grid-template-columns:1fr}.timeline-content{border-left:0;padding-left:0}.timeline-item:before{display:none}.timeline-label{padding-bottom:0}}
+
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a href="#" class="brand">SAI CHARAN<span class="brand-dot"></span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://github.com/charan6669" target="_blank" class="nav-btn">GitHub ↗</a>
+</nav>
+
+<main>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <div class="status"><span class="pulse"></span> CSE Student · LPU · India</div>
+      <h1>BUILDING<br>THE <em>WEB.</em><br>SECURELY.</h1>
+      <div class="hero-bottom">
+        <p>I'm Sai Charan — a Computer Science student turning ideas into deployed projects, with a growing focus on web development and cybersecurity.</p>
+        <a class="round-arrow" href="#projects">↘</a>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="intro-card">
+        <div class="big full-name">SAI<br>CHARAN</div>
+        <p>Developer mindset. Security-focused curiosity. Learning by shipping.</p>
+      </div>
+
+      <div class="quick-card">
+        <h3>Currently</h3>
+        <div class="numbers">
+          <div class="number"><b>8.31</b><span>CGPA</span></div>
+          <div class="number"><b>02</b><span>Live Projects</span></div>
+          <div class="number"><b>04</b><span>Certificates</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>PYTHON</span><b>✦</b><span>HTML / CSS</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b>
+    <span>CYBERSECURITY</span><b>✦</b><span>GIT & GITHUB</span><b>✦</b><span>PROBLEM SOLVING</span><b>✦</b>
+    <span>PYTHON</span><b>✦</b><span>HTML / CSS</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b>
+    <span>CYBERSECURITY</span><b>✦</b><span>GIT & GITHUB</span><b>✦</b>
+  </div>
+</div>
+
+<section id="about" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">01 / About</div>
+      <h2>Less theory.<br>More building.</h2>
+    </div>
+    <p>I use projects as my learning ground—taking concepts beyond the classroom and turning them into things people can actually open and use.</p>
+  </div>
+
+  <div class="bento">
+    <div class="tile about-tile glass reveal">
+      <h3>I'm a B.Tech CSE Core student interested in the intersection of software, the web and digital security.</h3>
+      <p>My current work includes tools around password security and phishing awareness, while I continue to expand my programming and development skills.</p>
+    </div>
+
+    <div class="tile edu glass reveal">
+      <div class="eyebrow">Education</div>
+      <div class="degree">Lovely Professional University</div>
+      <p>B.Tech — Computer Science & Engineering (Core)<br>Currently in 2nd Year</p>
+      <span class="cgpa">CGPA · 8.31</span>
+    </div>
+
+    <div class="tile skill-tile glass reveal">
+      <h4>Core Stack</h4>
+      <div class="pills">
+        <span class="pill">Python</span><span class="pill">C++</span>
+        <span class="pill">HTML</span><span class="pill">CSS</span>
+        <span class="pill">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="tile focus glass reveal">
+      <div class="eyebrow" style="color:#888">Focus</div>
+      <strong>Security<br>& Web.</strong>
+      <p>Building practical projects while strengthening fundamentals.</p>
+    </div>
+
+    <div class="tile links glass reveal">
+      <h4>Find me online</h4>
+      <a target="_blank" href="https://github.com/charan6669">GitHub <span>↗</span></a>
+      <a target="_blank" href="https://www.linkedin.com/in/sai-charan-72942137a">LinkedIn <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">02 / Selected Projects</div>
+      <h2>Things I've<br>actually shipped.</h2>
+    </div>
+    <p>Two projects are deployed and accessible online. BankShield is currently under development.</p>
+  </div>
+
+  <div class="projects">
+
+    <article class="project p1 reveal">
+      <div class="project-top">
+        <span class="project-num">01 / CYBERSECURITY TOOL</span>
+        <a class="project-live" target="_blank" href="https://charan6669.github.io/cybersheild/">↗</a>
+      </div>
+      <h3>CyberShield</h3>
+      <p>A password-strength checker that evaluates essential password security requirements and gives users a clearer picture of how strong their password is.</p>
+      <div class="project-tags">
+        <span>LIVE</span><span>PASSWORD SECURITY</span><span>WEB PROJECT</span>
+      </div>
+      <div class="mock">
+        <div class="browser"><i></i><i></i><i></i></div>
+        <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+      </div>
+    </article>
+
+    <article class="project p2 reveal">
+      <div class="project-top">
+        <span class="project-num">02 / SECURITY AWARENESS</span>
+        <a class="project-live" target="_blank" href="https://phishguard-1-cv5a.onrender.com">↗</a>
+      </div>
+      <h3>PhishGuard</h3>
+      <p>A phishing-focused project built around helping users assess suspicious links and understand common online risks before interacting with potentially unsafe content.</p>
+      <div class="project-tags">
+        <span>LIVE</span><span>PHISHING</span><span>WEB SECURITY</span>
+      </div>
+      <div class="mock">
+        <div class="browser"><i></i><i></i><i></i></div>
+        <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+      </div>
+    </article>
+
+    <article class="project p3 glass reveal">
+      <div>
+        <span class="coming-label">IN DEVELOPMENT</span>
+        <h3>BankShield</h3>
+        <p>An upcoming project exploring safer digital banking and protection of sensitive financial information. Details will be added after the project is completed and deployed.</p>
+        <div class="project-tags">
+          <span>BANKING SECURITY</span><span>COMING SOON</span>
+        </div>
+      </div>
+      <div class="soon">COMING<br>SOON.</div>
+    </article>
+
+  </div>
+</section>
+
+<section id="certifications" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">03 / Certifications</div>
+      <h2>Achievements &<br>Credentials.</h2>
+    </div>
+    <p>Certifications and achievements reflecting my learning journey in cybersecurity and artificial intelligence.</p>
+  </div>
+
+  <div class="cert-grid">
+
+    <article class="cert reveal cert-cyber">
+      <div class="cert-top"><span>01 / CYBERSECURITY</span><b>2026</b></div>
+      <div>
+        <div class="cert-mark">CS</div>
+        <h3>Cyber Smart</h3>
+        <p>Successfully completed the journey to become Cyber Smart.</p>
+        <div class="cert-meta">
+          <span>WNS Cares × Cyber Smart</span>
+          <span>24 Jul 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cert reveal cert-infosys">
+      <div class="cert-top"><span>02 / CYBERSECURITY</span><b>2026</b></div>
+      <div>
+        <div class="cert-mark">I</div>
+        <h3>Introduction to<br>Cyber Security</h3>
+        <p>Successfully completed the Introduction to Cyber Security course.</p>
+        <div class="cert-meta">
+          <span>Infosys Springboard</span>
+          <span>24 Mar 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cert reveal cert-ai">
+      <div class="cert-top"><span>03 / ARTIFICIAL INTELLIGENCE</span><b>2025</b></div>
+      <div>
+        <div class="cert-mark">AI</div>
+        <h3>Hands-on Bootcamp<br>on Artificial Intelligence</h3>
+        <p>Completed a hands-on learning bootcamp focused on artificial intelligence.</p>
+        <div class="cert-meta">
+          <span>BlockseBlock × OpenxAI</span>
+          <span>28 Aug 2025</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="cert reveal cert-tenzor">
+      <div class="cert-top"><span>04 / ACHIEVEMENT</span><b>2026</b></div>
+      <div>
+        <div class="cert-mark">TX</div>
+        <h3>TenzorX National<br>AI Hackathon</h3>
+        <p>Participated in the TenzorX National AI Hackathon 2026 organized by Poonawalla Fincorp.</p>
+        <div class="cert-meta">
+          <span>Unstop × Poonawalla Fincorp</span>
+          <span>2026</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<section id="journey" class="wrap section-wrap">
+  <span class="section-orb one"></span><span class="section-orb two"></span>
+  <div class="section-head reveal">
+    <div><div class="eyebrow">04 / Learning Journey</div><h2>What I'm<br>building next.</h2></div>
+    <p>Not a fake experience timeline. This section shows the direction of my learning and the kind of work I want to grow into.</p>
+  </div>
+  <div class="timeline reveal glass">
+    <div class="timeline-label">Now → Next</div>
+    <div class="timeline-content">
+      <div class="timeline-item"><h3>Web Foundations</h3><p>Strengthening JavaScript, responsive UI, deployment and real project structure through hands-on builds.</p></div>
+      <div class="timeline-item"><h3>Security Awareness</h3><p>Exploring practical user-facing security problems such as password strength, phishing detection and safer online behavior.</p></div>
+      <div class="timeline-item"><h3>Deeper Engineering</h3><p>Next focus: stronger backend fundamentals, APIs, authentication, databases and building security-aware applications end to end.</p></div>
+    </div>
+  </div>
+  <div class="command-center reveal">
+    <div class="stat-glass glass"><b>02</b><span>Live Projects</span></div>
+    <div class="stat-glass glass"><b>04</b><span>Certificates</span></div>
+  </div>
+</section>
+
+<section id="lab" class="wrap section-wrap">
+  <div class="section-head reveal">
+    <div><div class="eyebrow">05 / Security Lab</div><h2>Test your<br>instincts.</h2></div>
+    <p>A small interactive section that makes the portfolio feel alive instead of being just another scrolling resume.</p>
+  </div>
+  <div class="lab-grid">
+    <div class="quiz-card glass reveal">
+      <div class="eyebrow">Quick Check</div>
+      <h3 id="quizQuestion">Which password is generally the strongest?</h3>
+      <div class="quiz-options">
+        <button data-correct="false">charan123</button>
+        <button data-correct="false">Password@1</button>
+        <button data-correct="true">T9!vQ2#Lx7@Mp</button>
+        <button data-correct="false">123456789</button>
+      </div>
+      <div class="quiz-result" id="quizResult">Choose one answer.</div>
+    </div>
+    <div class="info-card reveal">
+      <div class="eyebrow" style="color:#b7c0ff">Why this matters</div>
+      <h2>Security is mostly about reducing avoidable risk.</h2>
+      <p>Strong passwords alone are not enough. The goal is to combine better credentials with safer habits and skepticism around suspicious links.</p>
+      <div class="fact-list">
+        <div class="fact">01 — Check the sender, not just the display name.</div>
+        <div class="fact">02 — Never reuse important passwords across services.</div>
+        <div class="fact">03 — Pause before entering credentials from a link.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact-box">
+    <div class="contact-grid">
+
+      <div class="contact-title">
+        <div class="eyebrow" style="color:#bd96ff">06 / Get In Touch</div>
+        <h2>Let's <span>Connect</span> ✦</h2>
+        <p>Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+        <div class="contact-info">
+          <a href="tel:+918639260378">☎ <span>8639260378</span></a>
+          <a href="mailto:charan33660@gmail.com">✉ <span>charan33660@gmail.com</span></a>
+          <a href="#">📍 <span>India</span></a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Send me a message</div>
+
+        <form id="messageForm">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+          </div>
+          <input type="text" id="subject" placeholder="Subject" required>
+          <textarea id="message" placeholder="Your Message" required></textarea>
+          <button type="submit" class="send-btn">Send Message ↗</button>
+        </form>
+      </div>
+
+      <div class="direct-contact">
+        <div class="direct-title">Or connect directly</div>
+
+        <div class="direct-card">
+          <div>
+            <small>Phone — Click to call me directly</small>
+            <strong>8639260378</strong>
+          </div>
+          <a class="direct-btn" href="tel:+918639260378">☎ Call Now</a>
+        </div>
+
+        <div class="direct-card">
+          <div>
+            <small>Email — Send me an email</small>
+            <strong>charan33660@gmail.com</strong>
+          </div>
+          <a class="direct-btn" href="mailto:charan33660@gmail.com">✉ Send Email</a>
+        </div>
+
+        <div class="reply-note">I typically reply as soon as possible.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Sai Charan</span>
+    <span>Built with HTML · CSS · JavaScript</span>
+  </footer>
+</section>
+
+</main>
+
+
+<div id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<button class="backtop" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+document.getElementById("messageForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const subject = document.getElementById("subject").value;
+  const message = document.getElementById("message").value;
+
+  const mailSubject = encodeURIComponent("Portfolio Contact: " + subject);
+  const mailBody = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\nMessage:\n" + message
+  );
+
+  window.location.href =
+    "mailto:charan33660@gmail.com?subject=" + mailSubject + "&body=" + mailBody;
+});
+
+const progress=document.getElementById("scrollProgress");
+const backTop=document.getElementById("backTop");
+const cursorGlow=document.getElementById("cursorGlow");
+window.addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(window.scrollY/max*100)+"%";
+  backTop.classList.toggle("show",window.scrollY>500);
+});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+window.addEventListener("pointermove",(e)=>{
+  cursorGlow.style.left=e.clientX+"px"; cursorGlow.style.top=e.clientY+"px";
+});
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".quiz-options button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const result=document.getElementById("quizResult");
+    const ok=btn.dataset.correct==="true";
+    result.textContent=ok?"Correct — randomness and length make guessing harder.":"Not the best choice — try again.";
+    result.style.color=ok?"#3f7f00":"#a33";
+  });
+});
+
+</script>
+
+</body>
+</html>
